@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Simple Tense Quiz</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  .quiz-container {
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    max-width: 600px;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  .question {
+    margin-bottom: 15px;
+  }
+  .answer {
+    display: none;
+    color: #0077cc;
+    margin-top: 5px;
+  }
+  button {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #005fa3;
+  }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <h1>Daily Simple Tense Quiz</h1>
+  <h2>Simple Present, Past, and Future</h2>
+  <div id="quiz"></div>
+  <button onclick="toggleAnswers()">Show / Hide Answers</button>
+</div>
+
+<script>
+// 30 questions array
+const questions = [
+  {q: "I ______ (eat) breakfast at 7 a.m. every day.", a: "eat (Simple Present)"},
+  {q: "She ______ (go) to the park yesterday.", a: "went (Simple Past)"},
+  {q: "They ______ (study) for the test tomorrow.", a: "will study (Simple Future)"},
+  {q: "He ______ (play) football every Saturday.", a: "plays (Simple Present)"},
+  {q: "We ______ (watch) a movie last night.", a: "watched (Simple Past)"},
+  {q: "I ______ (write) an email tomorrow.", a: "will write (Simple Future)"},
+  {q: "She ______ (call) her friend yesterday.", a: "called (Simple Past)"},
+  {q: "They ______ (visit) the zoo tomorrow.", a: "will visit (Simple Future)"},
+  {q: "We ______ (read) books every week.", a: "read (Simple Present)"},
+  {q: "He ______ (sleep) early last night.", a: "slept (Simple Past)"},
+  {q: "I ______ (walk) to school every morning.", a: "walk (Simple Present)"},
+  {q: "She ______ (drink) milk in the morning.", a: "drinks (Simple Present)"},
+  {q: "They ______ (buy) a new car last month.", a: "bought (Simple Past)"},
+  {q: "We ______ (play) basketball tomorrow.", a: "will play (Simple Future)"},
+  {q: "He ______ (study) English every day.", a: "studies (Simple Present)"},
+  {q: "I ______ (visit) my grandparents yesterday.", a: "visited (Simple Past)"},
+  {q: "She ______ (call) her mother tomorrow.", a: "will call (Simple Future)"},
+  {q: "They ______ (eat) lunch at noon every day.", a: "eat (Simple Present)"},
+  {q: "He ______ (finish) his homework last night.", a: "finished (Simple Past)"},
+  {q: "We ______ (travel) to Bali next month.", a: "will travel (Simple Future)"},
+  {q: "I ______ (watch) TV every evening.", a: "watch (Simple Present)"},
+  {q: "She ______ (buy) a dress yesterday.", a: "bought (Simple Past)"},
+  {q: "They ______ (study) for the exam tomorrow.", a: "will study (Simple Future)"},
+  {q: "He ______ (play) tennis every weekend.", a: "plays (Simple Present)"},
+  {q: "We ______ (visit) the museum last week.", a: "visited (Simple Past)"},
+  {q: "I ______ (call) my friend tomorrow.", a: "will call (Simple Future)"},
+  {q: "She ______ (walk) to school every day.", a: "walks (Simple Present)"},
+  {q: "They ______ (watch) a movie yesterday.", a: "watched (Simple Past)"},
+  {q: "He ______ (write) a letter tomorrow.", a: "will write (Simple Future)"},
+  {q: "We ______ (eat) dinner at 7 p.m. every night.", a: "eat (Simple Present)"}
+];
+
+// Generate a seed from the date (year + month + day)
+function getSeed() {
+  const today = new Date();
+  return today.getFullYear() * 10000 + (today.getMonth()+1) * 100 + today.getDate();
+}
+
+// Deterministic shuffle using seed
+function shuffleArraySeeded(arr, seed) {
+  let shuffled = [...arr];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const j = Math.floor((seed / 233280) * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+const seed = getSeed();
+const dailyQuestions = shuffleArraySeeded(questions, seed).slice(0, 15);
+
+// Display questions
+const quizDiv = document.getElementById('quiz');
+dailyQuestions.forEach((item, index) => {
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  qDiv.innerHTML = `<strong>Q${index+1}:</strong> ${item.q}<div class="answer">${item.a}</div>`;
+  quizDiv.appendChild(qDiv);
+});
+
+// Toggle answers
+function toggleAnswers() {
+  const answers = document.querySelectorAll('.answer');
+  answers.forEach(ans => {
+    ans.style.display = (ans.style.display === 'none' || ans.style.display === '') ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
